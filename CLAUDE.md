@@ -57,4 +57,5 @@ py -V:3.14 -m venv .venv
 ## Progress
 - [x] Setup: repo, develop branch, CLAUDE.md, issues, CI
 - [x] #1 Skeleton, models, seed data
-- Next: issue #2
+- [x] #2 KB retrieval + language detection
+- Next: issue #3

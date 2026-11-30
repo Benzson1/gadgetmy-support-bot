@@ -21,7 +21,7 @@ KB_ARTICLES = [
         ),
         "keywords": "shipping delivery deliver ship courier days long fee cost free sabah sarawak "
                     "penghantaran hantar pos lama kos percuma "
-                    "运费 送货 配送 发货 快递 多久 几天",
+                    "运费 送货 配送 发货 快递 到货 寄到",
     },
     {
         "title": "Warranty policy",
