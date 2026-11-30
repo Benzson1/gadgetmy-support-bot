@@ -62,4 +62,5 @@ py -V:3.14 -m venv .venv
 - [x] #4 Chat API (mock + Anthropic responder, guard, rate limit)
 - [x] #5 Handoff tickets + feedback
 - [x] #6 Admin auth (scrypt, DB sessions, cookie)
-- Next: issue #7
+- [x] #7 Admin API (KB CRUD, conversations, tickets, dashboard)
+- Next: issue #8
