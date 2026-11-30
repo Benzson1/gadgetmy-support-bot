@@ -10,6 +10,8 @@ from app.retrieval import search, tokenize
     ("How long does shipping take?", "Shipping times and fees"),
     ("Berapa lama penghantaran?", "Shipping times and fees"),
     ("保修多久？", "Warranty policy"),
+    ("Berapa lama waranti?", "Warranty policy"),
+    ("How long is the warranty?", "Warranty policy"),
     ("What is your return policy?", "Returns and refunds"),
     ("退货政策是什么？", "Returns and refunds"),
 ])

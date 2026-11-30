@@ -19,8 +19,8 @@ KB_ARTICLES = [
             "to Sabah, Sarawak and Labuan. Shipping is RM8 to West Malaysia and RM15 to East Malaysia, "
             "free for orders of RM200 and above. We currently ship within Malaysia only."
         ),
-        "keywords": "shipping delivery deliver ship courier days long fee cost free sabah sarawak "
-                    "penghantaran hantar pos lama kos percuma "
+        "keywords": "shipping delivery deliver ship courier days fee cost free sabah sarawak "
+                    "penghantaran hantar pos kos percuma "
                     "运费 送货 配送 发货 快递 到货 寄到",
     },
     {
