@@ -1,16 +1,19 @@
 """Public chat API used by the widget."""
 import logging
 import uuid
+from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Request
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.db import get_db
 from app.lang import detect_language
-from app.models import Conversation, Message
+from app.models import Conversation, Message, Ticket
+from app.orders import EMAIL_RE
 from app.retrieval import search
+from app.security import mask_email
 
 log = logging.getLogger("gadgetmy")
 router = APIRouter(prefix="/api/chat", tags=["chat"])
@@ -85,3 +88,44 @@ def chat(body: ChatIn, request: Request, db: Session = Depends(get_db)):
              conv.id[:8], lang, len(text), bot.kb_article_id, bot.handoff_suggested, responder.mode)
     return ChatOut(conversation_id=conv.id, message_id=answer.id, reply=bot.text, language=lang,
                    sources=bot.sources, handoff_suggested=bot.handoff_suggested)
+
+
+class HandoffIn(BaseModel):
+    email: str = Field(max_length=254)
+    note: str = Field(default="", max_length=1000)
+
+    @field_validator("email")
+    @classmethod
+    def valid_email(cls, v: str) -> str:
+        v = v.strip().lower()
+        if not EMAIL_RE.match(v):
+            raise ValueError("Invalid email address")
+        return v
+
+
+class FeedbackIn(BaseModel):
+    value: Literal["up", "down"]
+
+
+@router.post("/{conversation_id}/handoff", status_code=201, dependencies=[Depends(chat_rate_limit)])
+def handoff(conversation_id: str, body: HandoffIn, db: Session = Depends(get_db)):
+    conv = get_conversation(db, conversation_id)
+    open_ticket = db.scalar(select(Ticket).where(Ticket.conversation_id == conv.id, Ticket.status == "open"))
+    if open_ticket:
+        raise HTTPException(409, "A human agent already has this conversation")
+    ticket = Ticket(conversation_id=conv.id, email=body.email, note=body.note.strip())
+    db.add(ticket)
+    db.commit()
+    log.info("handoff ticket=%s conv=%s email=%s", ticket.id, conv.id[:8], mask_email(body.email))
+    return {"ticket_id": ticket.id, "status": ticket.status}
+
+
+@router.post("/{conversation_id}/messages/{message_id}/feedback", dependencies=[Depends(chat_rate_limit)])
+def feedback(conversation_id: str, message_id: int, body: FeedbackIn, db: Session = Depends(get_db)):
+    msg = db.scalar(select(Message).where(
+        Message.id == message_id, Message.conversation_id == conversation_id, Message.role == "assistant"))
+    if msg is None:
+        raise HTTPException(404, "Message not found")
+    msg.feedback = body.value
+    db.commit()
+    return {"message_id": msg.id, "feedback": msg.feedback}
