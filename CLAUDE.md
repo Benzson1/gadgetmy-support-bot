@@ -61,4 +61,5 @@ py -V:3.14 -m venv .venv
 - [x] #3 Order lookup tool (order no + email)
 - [x] #4 Chat API (mock + Anthropic responder, guard, rate limit)
 - [x] #5 Handoff tickets + feedback
-- Next: issue #6
+- [x] #6 Admin auth (scrypt, DB sessions, cookie)
+- Next: issue #7

@@ -37,3 +37,14 @@ def client(make_client):
 def db(client):
     with client.app.state.SessionLocal() as session:
         yield session
+
+
+def login(client, email=ADMIN_EMAIL, password=ADMIN_PASSWORD):
+    return client.post("/api/admin/login", json={"email": email, "password": password})
+
+
+@pytest.fixture
+def admin(client):
+    """A client that is logged in as the seeded admin."""
+    assert login(client).status_code == 200
+    return client
