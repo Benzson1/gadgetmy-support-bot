@@ -60,4 +60,5 @@ py -V:3.14 -m venv .venv
 - [x] #2 KB retrieval + language detection
 - [x] #3 Order lookup tool (order no + email)
 - [x] #4 Chat API (mock + Anthropic responder, guard, rate limit)
-- Next: issue #5
+- [x] #5 Handoff tickets + feedback
+- Next: issue #6
