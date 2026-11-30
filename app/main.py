@@ -4,8 +4,11 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from sqlalchemy.orm import sessionmaker
 
+from app import chat_api
+from app.bot import make_responder
 from app.config import Settings, get_settings
 from app.db import Base, make_engine
+from app.ratelimit import RateLimiter
 from app.seed import seed
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -25,6 +28,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.settings = settings
     engine = make_engine(settings.database_url)
     app.state.SessionLocal = sessionmaker(bind=engine, expire_on_commit=False)
+    app.state.responder = make_responder(settings)
+    app.state.chat_limiter = RateLimiter(settings.chat_rate_limit)
+    app.include_router(chat_api.router)
 
     @app.get("/health")
     def health():
