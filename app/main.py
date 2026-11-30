@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from sqlalchemy.orm import sessionmaker
 
-from app import admin_auth, chat_api
+from app import admin_api, admin_auth, chat_api
 from app.bot import make_responder
 from app.config import Settings, get_settings
 from app.db import Base, make_engine
@@ -33,6 +33,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.login_limiter = RateLimiter(settings.login_rate_limit)
     app.include_router(chat_api.router)
     app.include_router(admin_auth.router)
+    app.include_router(admin_api.router)
 
     @app.get("/health")
     def health():
