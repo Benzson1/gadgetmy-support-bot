@@ -59,4 +59,5 @@ py -V:3.14 -m venv .venv
 - [x] #1 Skeleton, models, seed data
 - [x] #2 KB retrieval + language detection
 - [x] #3 Order lookup tool (order no + email)
-- Next: issue #4
+- [x] #4 Chat API (mock + Anthropic responder, guard, rate limit)
+- Next: issue #5
