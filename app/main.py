@@ -60,6 +60,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         response = await call_next(request)
         for key, value in SECURITY_HEADERS.items():
             response.headers.setdefault(key, value)
+        if request.url.path.startswith("/api/"):
+            response.headers["Cache-Control"] = "no-store"
         return response
 
     app.mount("/static", StaticFiles(directory=STATIC), name="static")
@@ -67,6 +69,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.get("/", include_in_schema=False)
     def store():
         return FileResponse(STATIC / "index.html")
+
+    @app.get("/admin", include_in_schema=False)
+    def admin_page():
+        return FileResponse(STATIC / "admin.html")
 
     @app.get("/widget.js", include_in_schema=False)
     def widget():

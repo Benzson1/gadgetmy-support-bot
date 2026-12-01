@@ -64,4 +64,5 @@ py -V:3.14 -m venv .venv
 - [x] #6 Admin auth (scrypt, DB sessions, cookie)
 - [x] #7 Admin API (KB CRUD, conversations, tickets, dashboard)
 - [x] #8 Demo store + widget + security headers
-- Next: issue #9
+- [x] #9 Admin panel UI
+- Next: issue #10 (deploy prep), then README + docs/INTERVIEW.md, then release PR develop -> main

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>GadgetMY Support — Admin</title>
+  <link rel="stylesheet" href="/static/admin.css">
+</head>
+<body>
+  <section id="login-view" class="login" hidden>
+    <form id="login-form" class="card">
+      <h1>Gadget<b>MY</b> Support Admin</h1>
+      <label>Email <input id="login-email" type="email" autocomplete="username" required maxlength="254"></label>
+      <label>Password <input id="login-password" type="password" autocomplete="current-password" required maxlength="200"></label>
+      <button type="submit">Log in</button>
+      <p id="login-error" class="error" role="alert"></p>
+    </form>
+  </section>
+
+  <section id="app-view" hidden>
+    <header class="top">
+      <span class="logo">Gadget<b>MY</b> Admin</span>
+      <nav id="tabs">
+        <button type="button" data-tab="dashboard">Dashboard</button>
+        <button type="button" data-tab="articles">Knowledge base</button>
+        <button type="button" data-tab="conversations">Conversations</button>
+        <button type="button" data-tab="tickets">Tickets</button>
+      </nav>
+      <span class="who"><span id="who"></span> <button type="button" id="logout" class="link">Log out</button></span>
+    </header>
+    <main id="main" class="wrap"></main>
+  </section>
+
+  <script src="/static/admin.js" defer></script>
+</body>
+</html>
