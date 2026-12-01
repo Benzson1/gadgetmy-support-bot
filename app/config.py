@@ -28,6 +28,7 @@ class Settings:
     allowed_origins: tuple[str, ...]
     chat_rate_limit: int  # requests per minute per IP
     login_rate_limit: int  # attempts per minute per IP
+    trusted_proxy_hops: int  # how many reverse proxies append to X-Forwarded-For (0 = use socket peer)
 
     @property
     def llm_mode(self) -> str:
@@ -46,4 +47,5 @@ def get_settings() -> Settings:
         allowed_origins=tuple(o.strip() for o in origins.split(",") if o.strip()),
         chat_rate_limit=int(os.getenv("CHAT_RATE_LIMIT", "20")),
         login_rate_limit=int(os.getenv("LOGIN_RATE_LIMIT", "10")),
+        trusted_proxy_hops=int(os.getenv("TRUSTED_PROXY_HOPS", "0")),
     )
