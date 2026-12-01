@@ -38,6 +38,15 @@ class ChatOut(BaseModel):
 
 
 def client_ip(request: Request) -> str:
+    """Client IP for rate limiting.
+
+    Behind N trusted proxies that *append* to X-Forwarded-For, the real client is the N-th entry
+    from the right. Entries further left are client-controlled and could be spoofed, so never use them.
+    """
+    hops = request.app.state.settings.trusted_proxy_hops
+    forwarded = [p.strip() for p in request.headers.get("x-forwarded-for", "").split(",") if p.strip()]
+    if hops > 0 and len(forwarded) >= hops:
+        return forwarded[-hops]
     return request.client.host if request.client else "unknown"
 
 
