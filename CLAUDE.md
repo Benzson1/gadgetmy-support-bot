@@ -47,7 +47,9 @@ py -V:3.14 -m venv .venv
 - No Alembic: tables created with `create_all` at startup (small schema; documented limitation).
 - Sessions stored server-side in the DB (only a SHA-256 of the random token is stored) → logout really revokes the session.
 - Cookie `SameSite=Strict` + JSON-only API is the CSRF defence (no CSRF token needed).
-- Rate limiter is in-memory per process (fine for one Render instance; documented limitation). Uvicorn runs with `--proxy-headers` on Render so the client IP is real.
+- Rate limiter is in-memory per process (fine for one Render instance; documented limitation).
+- Client IP = N-th entry from the right of X-Forwarded-For (`TRUSTED_PROXY_HOPS`, Render = 1). Not uvicorn `--forwarded-allow-ips='*'`: Render appends to XFF, so the leftmost entry is client-controlled and would let attackers bypass the rate limit.
+- Python version for Render via `.python-version` (`3.14`); `PYTHON_VERSION` env would need a full patch version.
 - Order lookup returns the same "not found" answer for a wrong email and an unknown order number (no enumeration oracle).
 - Human handoff ticket is created only when the customer confirms (button + email), the model can only *suggest* handoff. Avoids spam tickets from injected prompts.
 - KB articles are written in English with multilingual keywords; the LLM translates answers. MOCK mode wraps the English article in a templated reply in the customer's language.
@@ -56,4 +58,15 @@ py -V:3.14 -m venv .venv
 
 ## Progress
 - [x] Setup: repo, develop branch, CLAUDE.md, issues, CI
-- Next: issue #1
+- [x] #1 Skeleton, models, seed data
+- [x] #2 KB retrieval + language detection
+- [x] #3 Order lookup tool (order no + email)
+- [x] #4 Chat API (mock + Anthropic responder, guard, rate limit)
+- [x] #5 Handoff tickets + feedback
+- [x] #6 Admin auth (scrypt, DB sessions, cookie)
+- [x] #7 Admin API (KB CRUD, conversations, tickets, dashboard)
+- [x] #8 Demo store + widget + security headers
+- [x] #9 Admin panel UI
+- [x] #10 Deploy prep (render.yaml, smoke test)
+- [x] README + docs/INTERVIEW.md
+- Next: release PR develop -> main ("Release v1.0"); user merges it, then Render deploy
