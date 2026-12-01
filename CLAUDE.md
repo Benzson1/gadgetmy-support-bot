@@ -68,4 +68,5 @@ py -V:3.14 -m venv .venv
 - [x] #8 Demo store + widget + security headers
 - [x] #9 Admin panel UI
 - [x] #10 Deploy prep (render.yaml, smoke test)
-- Next: README + docs/INTERVIEW.md (docs branch), then release PR develop -> main
+- [x] README + docs/INTERVIEW.md
+- Next: release PR develop -> main ("Release v1.0"); user merges it, then Render deploy
