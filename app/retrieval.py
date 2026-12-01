@@ -26,9 +26,10 @@ STOPWORDS = {
     "a", "an", "and", "are", "can", "do", "does", "for", "from", "how", "i", "in", "is", "it", "me", "my",
     "of", "on", "or", "please", "the", "to", "what", "when", "where", "which", "will", "with", "you", "your",
     "we", "our", "be", "if", "this", "that", "there", "have", "has", "get", "s", "much", "any", "about",
+    "long",  # "how long" is not a topic (shipping vs warranty)
     # Malay
     "saya", "anda", "awak", "nak", "boleh", "berapa", "apa", "bila", "mana", "ke", "di", "dan", "yang",
-    "untuk", "dengan", "ini", "itu", "ada", "tak", "tidak", "macam", "bagaimana", "kenapa", "tolong",
+    "untuk", "dengan", "ini", "itu", "ada", "tak", "tidak", "macam", "bagaimana", "kenapa", "tolong", "lama",
     # Chinese question bigrams that carry no topic
     "多久", "什么", "怎么", "如何", "可以", "我的", "你们", "请问", "是否", "是什", "哪里", "在哪",
 }

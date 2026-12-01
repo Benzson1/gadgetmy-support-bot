@@ -63,4 +63,5 @@ py -V:3.14 -m venv .venv
 - [x] #5 Handoff tickets + feedback
 - [x] #6 Admin auth (scrypt, DB sessions, cookie)
 - [x] #7 Admin API (KB CRUD, conversations, tickets, dashboard)
-- Next: issue #8
+- [x] #8 Demo store + widget + security headers
+- Next: issue #9
